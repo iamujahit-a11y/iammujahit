@@ -1,2 +1,0 @@
-# iammujahit
-iammujahit age calculotor
