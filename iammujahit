@@ -1,230 +1,1323 @@
-# iammujahit
-iammujahit age calculotor
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iammujahit Premium Age Calculator</title>
-<style>
-body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    margin: 0;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: all 0.3s ease;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-:root {
-    --bg: #f3f6f9;
-    --text: #222;
-    --card: #fff;
-    --primary: #0078ff;
-}
-.dark {
-    --bg: #1e1e1e;
-    --text: #f5f5f5;
-    --card: #2c2c2c;
-    --primary: #66b3ff;
-}
+    <meta name="theme-color" content="#080b14">
+    <meta name="description" content="Mujahit — Content Creator. Mystery, aesthetic, vibes and stories hidden between the moments.">
+    <meta name="author" content="Mujahit">
+    <meta property="og:title" content="Mujahit | Creator">
+    <meta property="og:description" content="Creating what words can't explain.">
+    <meta property="og:type" content="website">
 
-.container {
-    background: var(--card);
-    padding: 20px 25px;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    max-width: 400px;
-    width: 100%;
-    text-align: center;
-}
+    <title>Mujahit | Creator</title>
 
-h1 {
-    color: var(--primary);
-    font-size: 22px;
-    margin-bottom: 10px;
-}
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-h2 {
-    font-size: 18px;
-    margin: 8px 0;
-}
+    <!-- Icons -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-select, button {
-    padding: 8px 10px;
-    margin: 4px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
-}
+    <style>
+        :root {
+            --bg: #06070c;
+            --bg2: #0c1020;
+            --text: #ffffff;
+            --muted: #9ca3af;
+            --card: rgba(255,255,255,.055);
+            --border: rgba(255,255,255,.10);
+            --button: rgba(255,255,255,.055);
+            --accent: #8b5cf6;
+            --accent2: #ec4899;
+            --shadow: rgba(0,0,0,.5);
+        }
 
-button {
-    background: var(--primary);
-    color: white;
-    cursor: pointer;
-    border: none;
-    transition: background 0.3s ease;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-button:hover {
-    background: #005bcc;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-.result {
-    margin-top: 15px;
-    font-weight: 600;
-}
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 15%, rgba(59,130,246,.16), transparent 28%),
+                radial-gradient(circle at 85% 20%, rgba(139,92,246,.14), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(236,72,153,.10), transparent 35%),
+                linear-gradient(135deg, var(--bg), var(--bg2));
+            transition: background .4s ease, color .4s ease;
+        }
 
-.copy-btn {
-    margin-top: 10px;
-    background: #00c851;
-}
+        body.light {
+            --bg: #eef2ff;
+            --bg2: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --card: rgba(255,255,255,.62);
+            --border: rgba(17,24,39,.10);
+            --button: rgba(255,255,255,.65);
+            --shadow: rgba(0,0,0,.12);
 
-.copy-btn:hover {
-    background: #009e3e;
-}
+            background:
+                radial-gradient(circle at 10% 10%, rgba(59,130,246,.15), transparent 28%),
+                radial-gradient(circle at 90% 20%, rgba(139,92,246,.15), transparent 30%),
+                linear-gradient(135deg,#eef2ff,#fff);
+        }
 
-.theme-toggle {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-size: 14px;
-    background: var(--card);
-    border: 1px solid var(--primary);
-    color: var(--primary);
-}
+        /* =========================
+           PARTICLE BACKGROUND
+        ========================== */
 
-.clock {
-    font-weight: 600;
-    margin-top: 10px;
-    color: var(--primary);
-}
-</style>
+        #particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .aurora {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .18;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        .aurora.one {
+            background: #3b82f6;
+            top: -120px;
+            left: -100px;
+        }
+
+        .aurora.two {
+            background: #8b5cf6;
+            top: 25%;
+            right: -140px;
+            animation-delay: 2s;
+        }
+
+        .aurora.three {
+            background: #ec4899;
+            bottom: -160px;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0,0) scale(1);
+            }
+            to {
+                transform: translate(50px,30px) scale(1.15);
+            }
+        }
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+        }
+
+        /* =========================
+           TOP CONTROLS
+        ========================== */
+
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .control-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: .3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px) rotate(5deg);
+            background: rgba(255,255,255,.12);
+        }
+
+        /* =========================
+           GLASS CARD
+        ========================== */
+
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+            padding: 34px 25px 25px;
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            background: var(--card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow:
+                0 30px 80px var(--shadow),
+                inset 0 1px 0 rgba(255,255,255,.07);
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    120deg,
+                    transparent 20%,
+                    rgba(255,255,255,.05),
+                    transparent 80%
+                );
+            transform: translateX(-100%);
+            animation: shine 7s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0%, 55% {
+                transform: translateX(-100%);
+            }
+            75%, 100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* =========================
+           PROFILE
+        ========================== */
+
+        .profile {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-ring {
+            width: 116px;
+            height: 116px;
+            margin: 0 auto 20px;
+            padding: 4px;
+            border-radius: 50%;
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #8b5cf6,
+                    #ec4899,
+                    #3b82f6
+                );
+            background-size: 300% 300%;
+            animation: gradientMove 5s ease infinite;
+            box-shadow:
+                0 0 30px rgba(139,92,246,.35);
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .profile-ring img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #080b14;
+        }
+
+        body.light .profile-ring img {
+            border-color: #fff;
+        }
+
+        .verified {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            margin-left: 5px;
+            border-radius: 50%;
+            background: #1877f2;
+            color: white;
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -.8px;
+            margin-bottom: 6px;
+        }
+
+        .creator-label {
+            color: var(--muted);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .bio {
+            max-width: 350px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .bio strong {
+            color: var(--text);
+        }
+
+        /* =========================
+           FOLLOW CTA
+        ========================== */
+
+        .follow-cta {
+            display: block;
+            margin: 22px auto 18px;
+            padding: 14px 22px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #8b5cf6,
+                    #ec4899
+                );
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+            box-shadow: 0 15px 35px rgba(139,92,246,.25);
+            transition: .3s ease;
+        }
+
+        .follow-cta:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(139,92,246,.35);
+        }
+
+        .follow-cta i {
+            margin-right: 7px;
+        }
+
+        /* =========================
+           SOCIAL LINKS
+        ========================== */
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-top: 10px;
+        }
+
+        .link-button {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 61px;
+            padding: 13px 18px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--button);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            overflow: hidden;
+            transition: .35s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .link-button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.07),
+                transparent
+            );
+            transform: translateX(-100%);
+            transition: .5s;
+        }
+
+        .link-button:hover::before {
+            transform: translateX(100%);
+        }
+
+        .link-button:hover {
+            transform: translateY(-4px) scale(1.015);
+            border-color: rgba(255,255,255,.18);
+            box-shadow: 0 15px 35px rgba(0,0,0,.20);
+        }
+
+        .icon {
+            width: 32px;
+            font-size: 22px;
+            text-align: center;
+            color: #9ca3af;
+            transition: .3s;
+        }
+
+        .link-text {
+            flex: 1;
+            text-align: center;
+            padding-right: 32px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .arrow {
+            position: absolute;
+            right: 18px;
+            color: #6b7280;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .link-button:hover .arrow {
+            transform: translateX(4px);
+            color: white;
+        }
+
+        .facebook:hover .icon {
+            color: #1877F2;
+        }
+
+        .instagram:hover .icon {
+            background: linear-gradient(
+                45deg,
+                #feda75,
+                #fa7e1e,
+                #d62976,
+                #962fbf,
+                #4f5bd5
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .x:hover .icon {
+            color: #fff;
+        }
+
+        .threads:hover .icon {
+            color: #fff;
+        }
+
+        /* =========================
+           LIVE TIME
+        ========================== */
+
+        .clock {
+            margin: 22px auto 4px;
+            width: fit-content;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(0,0,0,.15);
+        }
+
+        .time {
+            font-family: monospace;
+            font-size: 18px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .date {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* =========================
+           STATS
+        ========================== */
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           SHARE
+        ========================== */
+
+        .share-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .share-btn {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: var(--button);
+            color: var(--text);
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,.1);
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: .5px;
+        }
+
+        .footer-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin-right: 5px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================== */
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp .7s cubic-bezier(.16,1,.3,1) forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .d1 { animation-delay: .1s; }
+        .d2 { animation-delay: .2s; }
+        .d3 { animation-delay: .3s; }
+        .d4 { animation-delay: .4s; }
+        .d5 { animation-delay: .5s; }
+        .d6 { animation-delay: .6s; }
+        .d7 { animation-delay: .7s; }
+
+        /* =========================
+           TOAST
+        ========================== */
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translate(-50%, 100px);
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: rgba(15,23,42,.9);
+            color: white;
+            border: 1px solid rgba(255,255,255,.1);
+            backdrop-filter: blur(15px);
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .35s;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%,0);
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media(max-width:480px) {
+            .page {
+                padding: 15px 10px;
+            }
+
+            .glass-card {
+                padding: 28px 17px 20px;
+                border-radius: 27px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .profile-ring {
+                width: 105px;
+                height: 105px;
+            }
+
+            .link-button {
+                min-height: 58px;
+            }
+        }
+
+        /* Reduced motion */
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<button class="theme-toggle" onclick="toggleTheme()">🌗 Theme</button>
 
-<div class="container">
-    <h1>🎉 iammujahit Premium Age Calculator 🎂</h1>
-    <div class="clock" id="clock"></div>
+    <canvas id="particles"></canvas>
 
-    <h2>Select Your Birth Date</h2>
-    <select id="day"></select>
-    <select id="month"></select>
-    <select id="year"></select>
-    <br><br>
-    <button onclick="calculateAge()">Calculate</button>
+    <div class="aurora one"></div>
+    <div class="aurora two"></div>
+    <div class="aurora three"></div>
 
-    <div class="result" id="result"></div>
-    <button class="copy-btn" onclick="copyResult()">📋 Copy Result</button>
-</div>
+    <main class="page">
 
-<canvas id="confetti"></canvas>
+        <div class="container">
 
-<script>
-// ===== Populate Dropdowns =====
-const daySel = document.getElementById('day');
-const monthSel = document.getElementById('month');
-const yearSel = document.getElementById('year');
-const resultDiv = document.getElementById('result');
-const confettiCanvas = document.getElementById('confetti');
-const ctx = confettiCanvas.getContext('2d');
+            <!-- Controls -->
+            <div class="controls fade-up">
+                <button class="control-btn" id="themeBtn" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
 
-for(let d=1; d<=31; d++){ daySel.innerHTML += `<option>${d}</option>`; }
-const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-months.forEach((m,i)=>monthSel.innerHTML += `<option value="${i}">${m}</option>`);
-const thisYear = new Date().getFullYear();
-for(let y=thisYear; y>=1900; y--){ yearSel.innerHTML += `<option>${y}</option>`; }
+                <button class="control-btn" id="musicBtn" aria-label="Toggle music">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
 
-// ===== Save/Load DOB =====
-window.onload = () => {
-  const saved = JSON.parse(localStorage.getItem("dob"));
-  if(saved){
-    daySel.value = saved.day;
-    monthSel.value = saved.month;
-    yearSel.value = saved.year;
-  }
-  setInterval(updateClock, 1000);
-};
+            <section class="glass-card">
 
-// ===== Clock =====
-function updateClock(){
-  document.getElementById('clock').textContent = new Date().toLocaleTimeString();
-}
+                <!-- Profile -->
+                <div class="profile">
 
-// ===== Age Calculation =====
-function calculateAge(){
-    const d = parseInt(daySel.value);
-    const m = parseInt(monthSel.value);
-    const y = parseInt(yearSel.value);
-    if(!d || isNaN(m) || !y){ alert("Select a valid DOB"); return; }
+                    <div class="profile-ring fade-up d1">
+                        <img
+                            src="51552_2.png"
+                            alt="Mujahit"
+                            loading="eager"
+                        >
+                    </div>
 
-    localStorage.setItem("dob", JSON.stringify({day:d,month:m,year:y}));
+                    <h1 class="fade-up d2">
+                        Mujahit
+                        <span class="verified">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </h1>
 
-    const today = new Date();
-    const birth = new Date(y, m, d);
-    let age = today.getFullYear() - y;
-    if(today < new Date(today.getFullYear(), m, d)) age--;
+                    <div class="creator-label fade-up d2">
+                        Content Creator
+                    </div>
 
-    // Next Birthday
-    let next = new Date(today.getFullYear(), m, d);
-    if(today > next) next.setFullYear(today.getFullYear()+1);
-    const diff = next - today;
-    const days = Math.floor(diff / (1000*60*60*24));
-    const hrs = Math.floor((diff / (1000*60*60)) % 24);
-    const mins = Math.floor((diff / (1000*60)) % 60);
+                    <p class="bio fade-up d3">
+                        🎬 Creating what <strong>words can't explain.</strong><br>
+                        🌙 Stories hidden between the moments.<br>
+                        🖤 Mystery • Aesthetic • Vibes
+                    </p>
 
-    resultDiv.innerHTML = `🎂 You are <b>${age}</b> years old.<br>Next birthday in ${days} days, ${hrs} hours, ${mins} mins.`;
+                    <a
+                        href="https://www.instagram.com/itz.mujahit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="follow-cta fade-up d3"
+                    >
+                        <i class="fa-solid fa-user-plus"></i>
+                        Follow the journey
+                    </a>
 
-    if(days === 0) startConfetti();
-}
+                </div>
 
-// ===== Copy Result =====
-function copyResult(){
-    navigator.clipboard.writeText(resultDiv.textContent);
-    alert("Copied!");
-}
+                <!-- Stats -->
+                <div class="stats fade-up d4">
 
-// ===== Theme Toggle =====
-function toggleTheme(){
-    document.body.classList.toggle('dark');
-    localStorage.setItem("theme", document.body.classList.contains('dark') ? "dark" : "light");
-}
-if(localStorage.getItem("theme")==="dark") document.body.classList.add('dark');
+                    <div class="stat">
+                        <span class="stat-number">CREATOR</span>
+                        <span class="stat-label">Identity</span>
+                    </div>
 
-// ===== Confetti =====
-function startConfetti(){
-    confettiCanvas.width = window.innerWidth;
-    confettiCanvas.height = window.innerHeight;
-    let particles = [];
-    for(let i=0;i<150;i++){
-        particles.push({
-            x: Math.random()*confettiCanvas.width,
-            y: Math.random()*confettiCanvas.height - confettiCanvas.height,
-            color: `hsl(${Math.random()*360},100%,60%)`,
-            size: Math.random()*6+3,
-            speed: Math.random()*3+2
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Stories</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-number" id="visitorCount">0</span>
+                        <span class="stat-label">Visitors</span>
+                    </div>
+
+                </div>
+
+                <!-- Social Links -->
+                <div class="links">
+
+                    <a
+                        href="https://www.facebook.com/iammujahit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-button facebook fade-up d4"
+                    >
+                        <span class="icon">
+                            <i class="fa-brands fa-facebook"></i>
+                        </span>
+
+                        <span class="link-text">
+                            Facebook
+                        </span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+
+
+                    <a
+                        href="https://www.instagram.com/itz.mujahit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-button instagram fade-up d5"
+                    >
+                        <span class="icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </span>
+
+                        <span class="link-text">
+                            Instagram
+                        </span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+
+
+                    <a
+                        href="https://x.com/iammujahit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-button x fade-up d5"
+                    >
+                        <span class="icon">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </span>
+
+                        <span class="link-text">
+                            X (Twitter)
+                        </span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+
+
+                    <a
+                        href="https://www.threads.net/@itz.mujahit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-button threads fade-up d6"
+                    >
+                        <span class="icon">
+                            <i class="fa-brands fa-threads"></i>
+                        </span>
+
+                        <span class="link-text">
+                            Threads
+                        </span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+
+                </div>
+
+                <!-- India Clock -->
+                <div class="clock fade-up d6">
+
+                    <div
+                        id="live-time"
+                        class="time"
+                    >
+                        --:--:--
+                    </div>
+
+                    <div
+                        id="live-date"
+                        class="date"
+                    >
+                        Loading...
+                    </div>
+
+                </div>
+
+                <!-- Share -->
+                <div class="share-row fade-up d7">
+
+                    <button
+                        class="share-btn"
+                        id="shareBtn"
+                    >
+                        <i class="fa-solid fa-share-nodes"></i>
+                        Share
+                    </button>
+
+                    <button
+                        class="share-btn"
+                        id="copyBtn"
+                    >
+                        <i class="fa-regular fa-copy"></i>
+                        Copy Link
+                    </button>
+
+                </div>
+
+                <!-- Footer -->
+                <footer class="fade-up d7">
+
+                    <p>
+                        <span class="footer-dot"></span>
+                        Online • Creating quietly
+                    </p>
+
+                    <p style="margin-top:8px;">
+                        © <span id="year"></span> Mujahit.
+                        All rights reserved.
+                    </p>
+
+                </footer>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <div
+        id="toast"
+        class="toast"
+    >
+        Link copied!
+    </div>
+
+    <!-- Background Music -->
+    <audio
+        id="bgMusic"
+        src="music.mp3"
+        loop
+        preload="none"
+    ></audio>
+
+
+    <script>
+
+        /* =====================================
+           YEAR
+        ====================================== */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        /* =====================================
+           INDIA LIVE CLOCK
+        ====================================== */
+
+        function updateClock() {
+
+            const now = new Date();
+
+            const timeOptions = {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            };
+
+            const dateOptions = {
+                timeZone: "Asia/Kolkata",
+                weekday: "long",
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            };
+
+            document.getElementById("live-time").textContent =
+                new Intl.DateTimeFormat(
+                    "en-IN",
+                    timeOptions
+                ).format(now);
+
+            document.getElementById("live-date").textContent =
+                new Intl.DateTimeFormat(
+                    "en-IN",
+                    dateOptions
+                ).format(now);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+
+        /* =====================================
+           DARK / LIGHT MODE
+        ====================================== */
+
+        const themeBtn =
+            document.getElementById("themeBtn");
+
+        const savedTheme =
+            localStorage.getItem("mujahit-theme");
+
+        if (savedTheme === "light") {
+            document.body.classList.add("light");
+
+            themeBtn.innerHTML =
+                '<i class="fa-solid fa-sun"></i>';
+        }
+
+        themeBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("light");
+
+            const isLight =
+                document.body.classList.contains("light");
+
+            localStorage.setItem(
+                "mujahit-theme",
+                isLight ? "light" : "dark"
+            );
+
+            themeBtn.innerHTML = isLight
+                ? '<i class="fa-solid fa-sun"></i>'
+                : '<i class="fa-solid fa-moon"></i>';
         });
-    }
-    function draw(){
-        ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
-        particles.forEach(p=>{
-            ctx.fillStyle = p.color;
-            ctx.fillRect(p.x, p.y, p.size, p.size);
-            p.y += p.speed;
-            if(p.y > confettiCanvas.height){
-                p.y = -10; p.x = Math.random()*confettiCanvas.width;
+
+
+        /* =====================================
+           MUSIC
+        ====================================== */
+
+        const music =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        let musicPlaying = false;
+
+        musicBtn.addEventListener("click", async () => {
+
+            if (!musicPlaying) {
+
+                try {
+
+                    await music.play();
+
+                    musicPlaying = true;
+
+                    musicBtn.innerHTML =
+                        '<i class="fa-solid fa-volume-high"></i>';
+
+                    showToast("Music ON");
+
+                } catch (error) {
+
+                    showToast(
+                        "Add music.mp3 to enable music"
+                    );
+
+                }
+
+            } else {
+
+                music.pause();
+
+                musicPlaying = false;
+
+                musicBtn.innerHTML =
+                    '<i class="fa-solid fa-volume-xmark"></i>';
+
+                showToast("Music OFF");
             }
         });
-        requestAnimationFrame(draw);
-    }
-    draw();
-    setTimeout(()=>ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height),5000);
-}
-</script>
+
+
+        /* =====================================
+           SHARE
+        ====================================== */
+
+        const shareBtn =
+            document.getElementById("shareBtn");
+
+        shareBtn.addEventListener("click", async () => {
+
+            const shareData = {
+                title: "Mujahit | Creator",
+                text: "Creating what words can't explain.",
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+
+                try {
+                    await navigator.share(shareData);
+                } catch (error) {}
+
+            } else {
+
+                copyCurrentURL();
+            }
+        });
+
+
+        /* =====================================
+           COPY LINK
+        ====================================== */
+
+        const copyBtn =
+            document.getElementById("copyBtn");
+
+        copyBtn.addEventListener("click", () => {
+            copyCurrentURL();
+        });
+
+        function copyCurrentURL() {
+
+            navigator.clipboard.writeText(
+                window.location.href
+            ).then(() => {
+
+                showToast("Link copied!");
+
+            }).catch(() => {
+
+                showToast("Copy failed");
+
+            });
+        }
+
+
+        /* =====================================
+           TOAST
+        ====================================== */
+
+        let toastTimer;
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("toast");
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+
+                toast.classList.remove("show");
+
+            }, 2200);
+        }
+
+
+        /* =====================================
+           LOCAL VISITOR COUNTER
+           
+           NOTE:
+           This counts visits only on the
+           visitor's own browser.
+        ====================================== */
+
+        let visitors =
+            Number(
+                localStorage.getItem(
+                    "mujahit-visitors"
+                )
+            ) || 0;
+
+        visitors++;
+
+        localStorage.setItem(
+            "mujahit-visitors",
+            visitors
+        );
+
+        document.getElementById(
+            "visitorCount"
+        ).textContent = visitors;
+
+
+        /* =====================================
+           PARTICLES
+        ====================================== */
+
+        const canvas =
+            document.getElementById("particles");
+
+        const ctx =
+            canvas.getContext("2d");
+
+        let particles = [];
+
+        function resizeCanvas() {
+
+            canvas.width =
+                window.innerWidth;
+
+            canvas.height =
+                window.innerHeight;
+        }
+
+        resizeCanvas();
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas
+        );
+
+        function createParticles() {
+
+            particles = [];
+
+            const amount =
+                Math.min(
+                    80,
+                    Math.floor(
+                        window.innerWidth / 10
+                    )
+                );
+
+            for (let i = 0; i < amount; i++) {
+
+                particles.push({
+
+                    x:
+                        Math.random() *
+                        canvas.width,
+
+                    y:
+                        Math.random() *
+                        canvas.height,
+
+                    size:
+                        Math.random() * 1.8 + .5,
+
+                    speed:
+                        Math.random() * .25 + .05,
+
+                    opacity:
+                        Math.random() * .6 + .1
+                });
+            }
+        }
+
+        createParticles();
+
+        function animateParticles() {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            particles.forEach(p => {
+
+                p.y -= p.speed;
+
+                if (p.y < -5) {
+
+                    p.y =
+                        canvas.height + 5;
+
+                    p.x =
+                        Math.random() *
+                        canvas.width;
+                }
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    p.x,
+                    p.y,
+                    p.size,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(255,255,255,${p.opacity})`;
+
+                ctx.fill();
+            });
+
+            requestAnimationFrame(
+                animateParticles
+            );
+        }
+
+        animateParticles();
+
+
+        /* =====================================
+           BASIC PROTECTION
+           
+           This is NOT real security.
+           It only discourages casual copying.
+        ====================================== */
+
+        document.addEventListener(
+            "contextmenu",
+            event => {
+                event.preventDefault();
+            }
+        );
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.key === "F12" ||
+                    (event.ctrlKey &&
+                     event.shiftKey &&
+                     ["I","J","C"].includes(
+                         event.key.toUpperCase()
+                     )) ||
+                    (event.ctrlKey &&
+                     event.key.toLowerCase() === "u")
+                ) {
+
+                    event.preventDefault();
+                }
+
+            }
+        );
+
+
+        /* =====================================
+           IMAGE FALLBACK
+        ====================================== */
+
+        const profileImage =
+            document.querySelector(
+                ".profile-ring img"
+            );
+
+        profileImage.addEventListener(
+            "error",
+            () => {
+
+                profileImage.src =
+                    "https://ui-avatars.com/api/?name=Mujahit&background=111827&color=ffffff&size=512";
+
+            }
+        );
+
+    </script>
+
 </body>
 </html>
+```
